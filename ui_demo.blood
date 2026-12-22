@@ -1,0 +1,33 @@
+namespace bloodtest.ui_demo
+
+@derive(Copy, Eq)
+pub enum Msg { Inc, Dec, Reset }
+
+@derive(Copy)
+pub struct Counter { count: i64 = 0 }
+
+fn draw(s: Counter, mut v: ui.View<Msg>) {
+    v.col("root", ui.Box { gap: 12.0, pad: ui.Insets.all(16.0), align: ui.Align.Center }) { mut v =>
+        v.label("Counter demo")
+        v.label("Count: ${s.count}")
+        v.row("buttons", ui.Box { gap: 8.0 }) { mut v =>
+            v.button("dec", "-1", Msg.Dec)
+            v.button("inc", "+1", Msg.Inc)
+            v.button("reset", "Reset", Msg.Reset)
+        }
+    }
+}
+
+fn on(mut s: Counter, move msg: Msg, mut _cmds: ui.Cmds<Msg>) {
+    match move msg {
+        Msg.Inc => s.count += 1
+        Msg.Dec => s.count -= 1
+        Msg.Reset => s.count = 0
+    }
+}
+
+pub fn main() -> u8 {
+    provide { ui.WindowHost } {
+        ui.app.run("Counter demo", 380.0, 240.0, Counter {}, draw, on)
+    }
+}

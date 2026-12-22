@@ -1,5 +1,6 @@
 Package {
     name: "bloodtest"
     version: "0.1.0"
-    entry: "bloodtest.main"
+    entry: "bloodtest.ui_demo.main"
+    deps: [Dep { name: "ui", source: .Blood, allow_ffi: true, allow_callbacks: ["blood_ui_live_relayout_cb"] }, Dep { name: "ui.app", source: .Blood, allow_ffi: true }]
 }
